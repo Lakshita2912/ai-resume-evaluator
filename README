@@ -1,0 +1,36 @@
+# AI Resume Evaluator
+
+An automated, LLM-powered resume screening tool built with **Python**, **Groq**, and **Pydantic**. It parses PDF and Word (`.docx`) resumes, extracts structured candidate data, compares it against a Job Description (JD), and ranks candidates with a 0–100 match score and hiring verdict.
+
+# Features
+- **Structured JD & Resume Parsing:** Uses Pydantic schemas and JSON mode to convert unstructured text into clean, consistent JSON objects.
+- **Multi-Format Support:** Extracts text from `.pdf` files (`pypdf`) and both paragraphs and tables from `.docx` files (`python-docx`).
+- **Automated Scoring & Ranking:** Evaluates each candidate's matching skills, missing skills, and experience fit, then outputs the Top 2 and Bottom 2 candidates.
+- **Rate-Limit Handling:** Includes built-in delays between API calls to stay within Groq's rate limits during batch processing.
+
+# Tech Stack
+- **Language:** Python 3.11+
+- **LLM API:** Groq (`openai/gpt-oss-120b`)
+- **Validation:** Pydantic
+- **File Parsing:** `pypdf`, `python-docx`
+
+# Setup & Usage
+
+1. Clone the repository :
+   ```bash
+   git clone [https://github.com/Lakshita2912/ai-resume-evaluator.git]
+   cd ai-resume-evaluator
+
+2.Install dependencies :
+pip install groq pydantic pypdf python-docx python-dotenv
+
+3.Add resumes :
+Create a resumes/ folder in the same directory and place your .pdf or .docx resumes inside
+
+4.Run the script :
+python resume_analyzer.py
+
+5.TOP 2 CANDIDATES :
+Candidate A (78.0%)
+Verdict: Strong technical fit with required skills and cloud/DevOps experience; missing some preferred database skills.
+
